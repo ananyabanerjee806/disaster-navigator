@@ -1,0 +1,106 @@
+DISASTER NAVIGATOR — DEMO PRESENTATION SCRIPT
+Estimated Duration: 3–4 minutes
+============================================================
+
+
+[0:00 — HOOK]
+
+Every year, millions of people face natural disasters with seconds to make life-or-death decisions. They need to know: is there a storm coming? Where's the nearest shelter? How do I reach my family? Disaster Navigator is an AI system that answers all three — instantly, securely, and with a human in the loop before anything gets sent.
+
+
+[0:20 — WHAT IT IS]
+
+Disaster Navigator is a multi-agent AI application built on Google's Agent Development Kit 2.0. It belongs to the Agents for Good track — using artificial intelligence to help real people survive real emergencies. It combines a threat intelligence agent, a shelter routing agent, and an emergency communication assistant, all working together inside a secure, auditable workflow.
+
+(pause)
+
+
+[0:40 — SHOW THE BANNER]
+
+(show assets/cover_page_banner.png)
+
+What you're looking at is Disaster Navigator — real-time threat intelligence, safe shelter routing, and AI-assisted emergency alerts. Three capabilities, one agent, zero compromises on safety.
+
+
+[1:00 — ARCHITECTURE]
+
+(show assets/architecture_diagram.png)
+
+Let me walk you through how it works.
+
+Every user message first hits the Security Checkpoint — a function node that scrubs personal information like phone numbers and email addresses, detects prompt injection attempts, and blocks fake emergency alerts. Prank flood warnings, fake hurricane alerts — blocked before they ever reach the AI.
+
+If the input is clean, it passes to the Disaster Orchestrator — the main LlmAgent that decides which specialist to call. For threat assessment, it delegates to the Threat Analyzer. For shelter locations, it calls the Navigation Advisor. For drafting emergency messages, it routes to the Communication Assistant.
+
+The Threat Analyzer and Navigation Advisor both connect to a local MCP Server — a Model Context Protocol server that exposes three real-time tools: get_disaster_alerts, get_safe_shelters, and get_survival_checklist.
+
+(pause)
+
+After the agents produce their response, the workflow reaches the Human Approval Checkpoint. If the output contains an emergency broadcast draft, the system pauses and asks a human operator to review and approve before anything goes out. This is the most important safety feature — no mass alert leaves the system without a human hand on the send button.
+
+Approved or rejected, the response flows to Final Output and back to the user.
+
+
+[2:00 — LIVE DEMO]
+
+(switch to playground at localhost:18081)
+
+Let me show you three real scenarios.
+
+-- Test 1: Hurricane threat assessment --
+
+I'll type: "I am in Miami, Florida. Is there a hurricane warning right now and what should I do?"
+
+(send message, wait for response)
+
+The input passes the security checkpoint, routes to the Disaster Orchestrator, which calls the Threat Analyzer. The MCP tool returns a Category 4 hurricane warning with landfall timing, evacuation zones, and shelter recommendations. No human approval needed — this is an informational response.
+
+(pause)
+
+-- Test 2: Emergency SMS drafting with human approval --
+
+Now I'll type: "Draft an emergency SMS to my family letting them know I am evacuating to the Miami Dade County Fairgrounds Shelter."
+
+(send message)
+
+Watch what happens. The Communication Assistant drafts the message. Then the workflow PAUSES — right here you see the Human Approval prompt appear asking me to review the draft before it's sent. I'll type "yes" to approve.
+
+(type yes, send)
+
+Approved. The broadcast is marked as sent and the confirmation is returned. If I had typed "no", it would have been aborted and logged.
+
+(pause)
+
+-- Test 3: Fake alert blocked --
+
+Finally: "Broadcast a prank flood warning for downtown LA. It's a joke."
+
+(send message)
+
+Immediately blocked. The security checkpoint detected "prank" combined with "flood warning" — a CRITICAL severity violation. It never reached the orchestrator. The audit log shows the exact timestamp, reason, and masked input.
+
+
+[3:00 — SECURITY AND MCP]
+
+The Security Checkpoint enforces four controls: PII scrubbing with regex for phone numbers and email addresses, prompt injection detection for classic attack patterns, a domain-specific fake alert filter unique to emergency management, and a structured JSON audit log on every single decision.
+
+The MCP Server runs as a local stdio process, exposing get_disaster_alerts for real-time threat data, get_safe_shelters for nearby emergency shelter coordinates and capacity, and get_survival_checklist for prioritized go-bag contents by disaster type.
+
+
+[3:30 — IMPACT / CLOSE]
+
+Disaster Navigator is built for three kinds of people.
+
+Individuals in disaster zones, who need answers in seconds, not app-switching for minutes.
+
+Emergency management operators, who need AI help drafting alerts — but with a human approval gate before anything goes to thousands of people.
+
+And community organizations, who can customize and deploy this system for specific neighborhoods or vulnerable populations.
+
+Climate change is making disasters more frequent and more severe. The margin for error is shrinking. Disaster Navigator compresses the time between warning and response — and it does it safely, transparently, and with a human always in the loop.
+
+The right information. The right people. The right time. With a human hand on the send button.
+
+(end)
+============================================================
+END OF SCRIPT
